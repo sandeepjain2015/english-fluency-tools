@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Contact FluentDay", description: "Contact information for FluentDay.", alternates: { canonical: "/contact" } };
+export default function ContactPage() { return <article className="page-shell"><header className="page-heading"><div className="eyebrow eyebrow-muted">CONTACT</div><h1>Get in <em>touch.</em></h1><p>For questions about FluentDay and its practice tools, use this contact page as the point of contact.</p></header><section className="section-narrow"><h2>Contact</h2><p>This website does not currently publish a direct email address or telephone number. Please check back for contact options.</p></section></article>; }

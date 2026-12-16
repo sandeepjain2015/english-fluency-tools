@@ -5,8 +5,10 @@ import { GoogleAnalytics } from "@/components/google-analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://englishfluencytool.in"),
   title: "FluentDay — Speak English with confidence",
   description: "Build your English fluency through daily speaking challenges, vocabulary exercises, and interactive practice tools.",
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

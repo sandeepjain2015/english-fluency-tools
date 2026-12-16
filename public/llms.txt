@@ -1,0 +1,26 @@
+# FluentDay
+
+> FluentDay is a practical English fluency practice platform. It offers short, repeatable speaking and vocabulary exercises using predefined prompts and browser-native features. It is not an AI tutor.
+
+Canonical website: https://englishfluencytool.in/
+
+## Main pages
+- [Home](https://englishfluencytool.in/): Overview of the practice platform.
+- [All practice tools](https://englishfluencytool.in/tools): Directory of the available exercises.
+- [Speaking practice](https://englishfluencytool.in/speaking): Speaking activities.
+- [Vocabulary](https://englishfluencytool.in/vocabulary): Vocabulary activities.
+- [About](https://englishfluencytool.in/about): About FluentDay.
+- [Contact](https://englishfluencytool.in/contact): Contact information and inquiry options.
+- [Terms](https://englishfluencytool.in/terms): Terms of use.
+
+## Practice tools
+- [Word to Sentence Challenge](https://englishfluencytool.in/tools/word-to-sentence)
+- [Random Word Speaking](https://englishfluencytool.in/tools/random-word-speaking)
+- [Speak on a Topic](https://englishfluencytool.in/tools/speak-on-a-topic)
+- [Sentence Builder](https://englishfluencytool.in/tools/sentence-builder)
+- [Question Answer Challenge](https://englishfluencytool.in/tools/question-answer)
+- [Tongue Twister Practice](https://englishfluencytool.in/tools/tongue-twisters)
+- [Picture Description](https://englishfluencytool.in/tools/picture-description)
+- [Hindi to English Practice](https://englishfluencytool.in/tools/hindi-to-english)
+
+Practice content is predefined. Speech input and playback depend on browser support. Practice history stays in browser storage on the user's device.

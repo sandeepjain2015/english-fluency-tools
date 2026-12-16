@@ -2,7 +2,7 @@ import Link from "next/link";
 import { tools } from "@/data/tools";
 import { ToolCard } from "@/components/tool-card";
 import { Icon } from "@/components/icon";
-
+const siteUrl = "https://englishfluencytool.in";
 const steps = [
   { number: "01", title: "Choose your practice", body: "Pick a quick exercise that fits your goals and your day." },
   { number: "02", title: "Speak a little every day", body: "Use short, focused prompts to make English feel more natural." },
@@ -14,9 +14,20 @@ const faqs = [
   { q: "How much time should I practise each day?", a: "A few focused minutes can make practice easier to stick with. Choose a tool and spend as much time as feels comfortable." },
   { q: "Do I need to create an account?", a: "No account is needed to explore the tools. Practice activities are being prepared for a future update." },
 ];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "FluentDay", url: siteUrl, description: "A practical English fluency practice platform with speaking challenges, vocabulary exercises, and interactive tools.", contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${siteUrl}/contact` } },
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "FluentDay", url: siteUrl, publisher: { "@id": `${siteUrl}/#organization` }, inLanguage: "en" },
+    { "@type": "WebPage", "@id": `${siteUrl}/#webpage`, name: "FluentDay — Speak English with confidence", url: siteUrl, description: "Build your English fluency through daily speaking challenges, vocabulary exercises, and interactive practice tools.", isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": `${siteUrl}/#organization` }, inLanguage: "en" },
+    { "@type": "ItemList", name: "English practice tools", itemListElement: tools.map((tool, index) => ({ "@type": "ListItem", position: index + 1, name: tool.name, description: tool.description, url: `${siteUrl}/tools/${tool.slug}` })) },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ],
+};
 
 export default function HomePage() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <section className="hero"><div className="hero-grid"><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot"/> YOUR DAILY ENGLISH PRACTICE</div><h1>Speak English<br/><span>Confidently,</span> Every Day.</h1><p className="hero-lede">Build your English fluency through daily speaking challenges, vocabulary exercises, and interactive practice tools.</p><div className="hero-actions"><Link href="/tools" className="button button-primary">Start Practicing <Icon name="arrow" size={17}/></Link><Link href="/tools" className="button button-outline">Explore All Tools</Link></div><div className="hero-note"><div className="avatar-stack"><span>A</span><span>R</span><span>M</span></div><span><strong>Small steps, real progress.</strong><br/>Practice at your own pace</span></div></div>
       <div className="hero-art" aria-label="A calm, welcoming space for daily English practice"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-sun"/><div className="art-card art-card-main"><div className="art-card-top"><span className="live-dot"/> TODAY’S PRACTICE</div><p className="prompt-label">SAY IT YOUR WAY</p><div className="prompt-word">Curious<span>.</span></div><div className="prompt-divider"/><p className="prompt-hint">What’s something you’ve always wanted to learn?</p><div className="art-controls"><span className="control-circle"><Icon name="audio" size={19}/></span><span className="control-line"/><span className="control-time">01:24</span></div></div><div className="floating-note"><span className="note-icon"><Icon name="spark" size={17}/></span><span><strong>One prompt at a time</strong><br/>Find your words, your way.</span></div><div className="hero-caption">A little practice goes a long way.</div></div></div><div className="hero-bottom"><span>MADE FOR REAL LIFE</span><div/><span>THOUGHTFUL. SIMPLE. YOURS.</span></div></section>
 
@@ -29,5 +40,6 @@ export default function HomePage() {
     <section className="faq-section"><div className="faq-heading"><div className="eyebrow eyebrow-muted">GOOD TO KNOW</div><h2>A few things you<br/>might be wondering.</h2><p>Curious about how FluentDay works? Here are a few helpful details.</p><Link href="/tools" className="text-link">Explore the tools <Icon name="arrow" size={17}/></Link></div><div className="faq-list">{faqs.map((faq, index) => <details key={faq.q} open={index === 0}><summary>{faq.q}<span>+</span></summary><p>{faq.a}</p></details>)}</div></section>
 
     <section className="closing-cta"><div className="closing-spark"><Icon name="spark" size={25}/></div><div><div className="eyebrow eyebrow-light">YOUR NEXT CONVERSATION STARTS HERE</div><h2>Ready when you are.</h2><p>Choose a prompt. Take a breath. Give it a go.</p></div><Link href="/tools" className="button button-white">Find your practice <Icon name="arrow" size={17}/></Link></section>
+    <nav aria-label="About FluentDay" className="home-info-links"><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/terms">Terms</Link></nav>
   </>;
 }

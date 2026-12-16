@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://englishfluencytool.in/sitemap.xml
+Content-Signal: search=yes, ai-train=no
