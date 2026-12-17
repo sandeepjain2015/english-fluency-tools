@@ -74,12 +74,23 @@ export const challengeWords: ChallengeWord[] = [
   { id: "transform", word: "Transform", meaningHi: "बदल देना", example: "A short walk can transform my mood.", difficulty: "Advanced" },
 ];
 
-export function selectSessionWords(difficulty: Difficulty, count: number, random: () => number = Math.random): ChallengeWord[] {
+export function selectSessionWords(
+  difficulty: Difficulty,
+  count: number,
+  random: () => number = Math.random,
+  previouslyUsedIds: readonly string[] = [],
+): ChallengeWord[] {
   const pool = challengeWords.filter(item => item.difficulty === difficulty);
-  const shuffled = [...pool];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-  }
-  return shuffled.slice(0, Math.min(count, shuffled.length));
+  const usedIds = new Set(previouslyUsedIds);
+  const shuffle = (items: ChallengeWord[]) => {
+    const shuffled = [...items];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+    return shuffled;
+  };
+  const freshWords = shuffle(pool.filter(item => !usedIds.has(item.id)));
+  const usedWords = shuffle(pool.filter(item => usedIds.has(item.id)));
+  return [...freshWords, ...usedWords].slice(0, Math.min(count, pool.length));
 }

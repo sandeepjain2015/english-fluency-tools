@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { ChallengeWord, Difficulty, selectSessionWords } from "@/data/word-challenge";
-import { AttemptStatus, WordAttempt, WordChallengeSession, saveWordSession } from "@/lib/practice-storage";
+import { AttemptStatus, WordAttempt, WordChallengeSession, readWordSessions, saveWordSession } from "@/lib/practice-storage";
 import { useCountdown } from "@/hooks/use-countdown";
 import { Icon } from "@/components/icon";
 import { ShareMenu } from "@/components/share-menu";
@@ -108,7 +108,8 @@ export function WordToSentencePractice() {
   }, [index, sessionStartedAt, phase]);
 
   const startSession = () => {
-    const selected = selectSessionWords(difficulty, wordCount);
+    const previouslyUsedIds = readWordSessions().flatMap(session => session.attempts.map(attempt => attempt.wordId));
+    const selected = selectSessionWords(difficulty, wordCount, Math.random, previouslyUsedIds);
     if (selected.length < wordCount) {
       setNotice("There are not enough words in this level for that session size yet.");
       return;
@@ -211,7 +212,7 @@ export function WordToSentencePractice() {
 
     {(phase === "active" || phase === "paused" || phase === "between") && activeWord && <section className="challenge-shell"><div className="challenge-header"><div><div className="eyebrow eyebrow-muted">{difficulty.toUpperCase()} PRACTICE</div><h1>Word <span>{index + 1}</span> <small>of {words.length}</small></h1></div><button className="end-practice" onClick={endSession}>End Practice <span>×</span></button></div><div className="challenge-progress"><div style={{ width: `${((index + (phase === "between" ? 1 : 0)) / words.length) * 100}%` }}/></div>
       {phase === "between" ? <div className="between-panel"><div className="result-mark"><Icon name={lastAttempt?.status === "submitted" ? "check" : "audio"}/></div><div className="eyebrow eyebrow-muted">{lastAttempt?.status === "timed-out" ? "TIME IS UP" : "NICE WORK"}</div><h2>{lastAttempt?.status === "timed-out" ? "That’s your time." : "Your sentence is saved."}</h2><p><strong>{lastAttempt?.word}</strong>{lastAttempt?.sentence ? ` — “${lastAttempt.sentence}”` : " — no sentence recorded this time."}</p><button className="button button-primary" onClick={nextWord}>Next word <Icon name="arrow" size={17}/></button></div> : <>
-        <div className="challenge-body"><div className="word-focus"><div className="word-kicker">MAKE A SENTENCE WITH</div><div className="challenge-word">{activeWord.word}<span>.</span></div><div className="word-meaning">{activeWord.meaningHi}</div><details className="hint-details"><summary>Need a little inspiration? <span>+</span></summary><p>{activeWord.example}</p></details></div>
+        <div className="challenge-body"><div className="word-focus"><div className="word-kicker">MAKE A SENTENCE WITH</div><div className="challenge-word">{activeWord.word}<span>.</span></div><details className="hint-details"><summary>Need a little inspiration? <span>+</span></summary><p className="word-meaning">Meaning: {activeWord.meaningHi}</p><p>{activeWord.example}</p></details></div>
           <div className="timer-panel"><div className="timer-label">{phase === "paused" ? "PAUSED" : "TIME REMAINING"}</div><div className={timer.remaining <= 5 ? "timer-value urgent" : "timer-value"}>{formatTime(timer.remaining)}</div><div className="timer-caption">{phase === "paused" ? "Take a breath. Resume when you’re ready." : "One thought at a time."}</div><div className="timer-track"><span style={{ width: `${(timer.remaining / timeSetting) * 100}%` }}/></div></div>
         </div>
         <form className="sentence-form" onSubmit={submitSentence}>{mode === "speak" && <div className="voice-first"><strong>Say a sentence with “{activeWord.word}”</strong><span>Speak aloud, with or without a transcript. Keep going even if speech recognition is unavailable.</span><button className={listening ? "button button-primary voice-button listening" : "button button-primary voice-button"} type="button" onClick={listening ? () => recognitionRef.current?.stop() : startRecognition} disabled={phase === "paused" || !speechSupported}>{listening ? "Stop listening" : speechSupported ? "🎙 Speak now" : "Speech recognition unavailable"}</button></div>}<details className={mode === "speak" ? "optional-writing" : "optional-writing"} open={mode === "type"}><summary>{mode === "speak" ? "Add an optional transcript or type instead" : "Your sentence"}</summary><label htmlFor="sentence-entry">{mode === "speak" ? "Optional transcript" : "Your sentence"}</label><div className="sentence-input-wrap"><textarea id="sentence-entry" value={sentence} onChange={event => setSentence(event.target.value)} placeholder={`Write a sentence using “${activeWord.word}”…`} disabled={phase === "paused"} rows={3}/></div></details>
