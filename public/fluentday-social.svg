@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfaff"/><stop offset="1" stop-color="#eeecff"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7065df"/><stop offset="1" stop-color="#5146c5"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="90" r="210" fill="#e4e0ff" opacity=".7"/>
+  <circle cx="1090" cy="570" r="170" fill="#e8f6ef" opacity=".8"/>
+  <rect x="86" y="76" width="66" height="66" rx="18" fill="url(#accent)"/>
+  <text x="119" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="46" fill="#fff">f</text>
+  <text x="174" y="121" font-family="Arial,sans-serif" font-weight="700" font-size="36" letter-spacing="-1.5" fill="#202335">FluentDay</text>
+  <text x="88" y="292" font-family="Arial,sans-serif" font-weight="700" font-size="67" letter-spacing="-2.5" fill="#202335">Speak English</text>
+  <text x="88" y="375" font-family="Arial,sans-serif" font-weight="700" font-size="67" letter-spacing="-2.5" fill="#6257d9">with confidence.</text>
+  <text x="91" y="445" font-family="Arial,sans-serif" font-size="27" fill="#737588">Short, practical speaking and vocabulary exercises.</text>
+  <rect x="88" y="500" width="310" height="4" rx="2" fill="#dcd9f7"/>
+  <rect x="88" y="500" width="112" height="4" rx="2" fill="#7065df"/>
+  <text x="89" y="555" font-family="Arial,sans-serif" font-weight="600" font-size="20" fill="#77798b">englishfluencytool.in</text>
+  <g transform="translate(825 198) rotate(5)">
+    <rect width="255" height="242" rx="22" fill="#fff" stroke="#e6e3f8" stroke-width="2"/>
+    <circle cx="48" cy="47" r="17" fill="#e9f6ef"/>
+    <path d="M42 47h12M48 41v12" stroke="#55a77a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="34" y="91" width="183" height="14" rx="7" fill="#f0eff8"/>
+    <rect x="34" y="125" width="146" height="14" rx="7" fill="#f0eff8"/>
+    <rect x="34" y="159" width="166" height="14" rx="7" fill="#f0eff8"/>
+    <rect x="34" y="197" width="90" height="29" rx="9" fill="#6257d9"/>
+    <path d="M72 211h19m-7-7 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
