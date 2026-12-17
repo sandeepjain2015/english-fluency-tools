@@ -41,6 +41,5 @@ export default function HomePage() {
 
     <section className="review-ask" aria-labelledby="review-ask-title"><div><div className="eyebrow eyebrow-muted">A SMALL FAVOUR</div><h2 id="review-ask-title">Do you like EnglishFluencyTool?</h2><p>Please write a short review to support us. Your email app will open with a message addressed to our team.</p></div><a className="button button-outline" href="mailto:info@englishfluencytool.in?subject=My%20EnglishFluencyTool%20review&amp;body=I%20like%20EnglishFluencyTool%20because%20...">Write a short review <Icon name="arrow" size={17}/></a></section>
     <section className="closing-cta"><div className="closing-spark"><Icon name="spark" size={25}/></div><div><div className="eyebrow eyebrow-light">YOUR NEXT CONVERSATION STARTS HERE</div><h2>Ready when you are.</h2><p>Choose a prompt. Take a breath. Give it a go.</p></div><Link href="/tools" className="button button-white">Find your practice <Icon name="arrow" size={17}/></Link></section>
-    <nav aria-label="About FluentDay" className="home-info-links"><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/terms">Terms</Link></nav>
   </>;
 }
